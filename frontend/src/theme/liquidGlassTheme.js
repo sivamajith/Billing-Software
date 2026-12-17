@@ -3,16 +3,16 @@ import { createTheme, responsiveFontSizes } from '@mui/material/styles';
 export const createLiquidGlassTheme = (darkMode) => {
   const basePalette = {
     primary: {
-      main: '#1b365d',
-      light: '#4a7bce',
-      dark: '#102743',
+      main: '#ef193c',
+      light: '#ff526f',
+      dark: '#c80e2d',
       contrastText: '#ffffff',
     },
     secondary: {
-      main: '#ffc344',
-      light: '#ffe281',
-      dark: '#b27e21',
-      contrastText: '#1b365d',
+      main: '#1472ff',
+      light: '#4d96ff',
+      dark: '#0c52bd',
+      contrastText: '#ffffff',
     },
     info: {
       main: '#3ba4ff',
@@ -105,10 +105,9 @@ export const createLiquidGlassTheme = (darkMode) => {
       MuiPaper: {
         styleOverrides: {
           root: {
-            background: darkMode ? 'rgba(10, 18, 36, 0.9)' : '#ffffff',
-            border: darkMode ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(30, 58, 110, 0.12)',
-            boxShadow: darkMode ? '0 16px 40px rgba(5, 23, 56, 0.35)' : '0 14px 30px rgba(58, 83, 126, 0.08)',
-            backdropFilter: 'blur(16px)',
+            background: darkMode ? 'rgba(13, 23, 44, 0.96)' : 'rgba(255, 255, 255, 0.94)',
+            border: darkMode ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(226, 232, 240, 0.9)',
+            boxShadow: darkMode ? '0 12px 30px rgba(5, 23, 56, 0.35)' : '0 10px 28px rgba(15, 35, 80, 0.06)',
           },
         },
       },

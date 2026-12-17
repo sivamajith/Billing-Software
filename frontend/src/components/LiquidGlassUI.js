@@ -1,26 +1,23 @@
 import { motion } from 'framer-motion';
 import React from 'react';
 
-// Liquid Glass Card Component with refined enterprise styling
-export const LiquidGlassCard = React.forwardRef(({ children, ...props }, ref) => (
-  <motion.div
+// Liquid Glass Card Component with lightweight GPU-friendly styling
+export const LiquidGlassCard = React.forwardRef(({ children, style, ...props }, ref) => (
+  <div
     ref={ref}
-    whileHover={{ y: -6, transition: { duration: 0.25 } }}
-    initial={{ opacity: 0, y: 18 }}
-    animate={{ opacity: 1, y: 0 }}
     style={{
-      background: 'rgba(255, 255, 255, 0.82)',
-      backdropFilter: 'blur(18px)',
-      WebkitBackdropFilter: 'blur(18px)',
-      borderRadius: '18px',
-      border: '1px solid rgba(27, 54, 93, 0.08)',
-      boxShadow: '0 20px 50px rgba(15, 42, 98, 0.12)',
-      padding: '26px',
+      background: 'rgba(255, 255, 255, 0.92)',
+      borderRadius: '20px',
+      border: '1px solid rgba(255, 255, 255, 0.95)',
+      boxShadow: '0 10px 30px rgba(15, 35, 80, 0.07)',
+      padding: '24px',
+      transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+      ...style,
     }}
     {...props}
   >
     {children}
-  </motion.div>
+  </div>
 ));
 
 LiquidGlassCard.displayName = 'LiquidGlassCard';
@@ -71,24 +68,16 @@ export const AnimatedCounter = ({ value, prefix = '', suffix = '', duration = 2 
   );
 };
 
-// 3D Floating Cards with subtle parallax
-export const FloatingCard3D = ({ children, delay = 0, ...props }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 30, rotateX: -10 }}
-    animate={{ opacity: 1, y: 0, rotateX: 0 }}
-    transition={{ duration: 0.55, delay }}
-    whileHover={{
-      y: -10,
-      boxShadow: '0 24px 48px rgba(27, 54, 93, 0.18)',
-    }}
+// Lightweight Card wrapper (no heavy 3D perspective/blur lag)
+export const FloatingCard3D = ({ children, ...props }) => (
+  <div
     style={{
-      perspective: '1000px',
-      transformStyle: 'preserve-3d',
+      transition: 'transform 0.2s ease',
     }}
     {...props}
   >
     {children}
-  </motion.div>
+  </div>
 );
 
 // Shimmer Loading Effect
@@ -135,23 +124,22 @@ export const NeonButton = ({ children, ...props }) => (
   </motion.button>
 );
 
-// Animated Background Gradient
+// Clean HD Background Gradient (static GPU layer for zero-lag rendering)
 export const AnimatedBackgroundGradient = ({ darkMode }) => (
   <div
     style={{
       position: 'fixed',
-      top: 0,
-      left: 0,
-      width: '100%',
-      height: '100%',
+      inset: 0,
       zIndex: -1,
       background: darkMode
-        ? 'radial-gradient(circle at 20% 20%, rgba(59, 164, 255, 0.14) 0%, transparent 32%), ' +
-          'radial-gradient(circle at 80% 80%, rgba(255, 179, 68, 0.14) 0%, transparent 30%), ' +
+        ? 'radial-gradient(circle at 20% 20%, rgba(59, 164, 255, 0.12) 0%, transparent 35%), ' +
+          'radial-gradient(circle at 80% 80%, rgba(239, 25, 60, 0.1) 0%, transparent 35%), ' +
           'linear-gradient(135deg, #07101f 0%, #121f3b 100%)'
-        : 'radial-gradient(circle at 20% 20%, rgba(59, 164, 255, 0.1) 0%, transparent 35%), ' +
-          'radial-gradient(circle at 80% 80%, rgba(255, 179, 68, 0.1) 0%, transparent 35%), ' +
-          'linear-gradient(135deg, #f4f7fb 0%, #e8eef8 100%)',
+        : 'radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.95) 0%, transparent 40%), ' +
+          'radial-gradient(circle at 85% 15%, rgba(191, 219, 254, 0.55) 0%, transparent 42%), ' +
+          'radial-gradient(circle at 15% 88%, rgba(254, 205, 211, 0.42) 0%, transparent 42%), ' +
+          'radial-gradient(circle at 88% 88%, rgba(254, 205, 211, 0.35) 0%, transparent 38%), ' +
+          'linear-gradient(135deg, #eef4ff 0%, #f8fbff 50%, #e5efff 100%)',
       pointerEvents: 'none',
     }}
   />

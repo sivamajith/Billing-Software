@@ -30,7 +30,7 @@ import AdminAudit from './pages/AdminAudit';
 import AdminPlans from './pages/AdminPlans';
 
 function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  const [darkMode, setDarkMode] = useState(false);
   const toggleTheme = () => setDarkMode(!darkMode);
   const themeProps = { toggleTheme, darkMode };
 

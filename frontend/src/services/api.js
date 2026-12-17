@@ -61,7 +61,7 @@ export const salesAPI = {
 };
 
 export const invoicesAPI = {
-  getByShop: (shopId) => api.get(`/invoices/shop/${shopId}`),
+  getByShop: (shopId, params) => api.get(`/invoices/shop/${shopId}`, { params }),
   getById: (id) => api.get(`/invoices/${id}`),
   create: (data) => api.post('/invoices', data),
   update: (id, data) => api.put(`/invoices/${id}`, data),

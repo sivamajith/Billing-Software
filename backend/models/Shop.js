@@ -8,6 +8,8 @@ const shopSchema = new mongoose.Schema({
   address: { type: String, default: '' },
   city: { type: String, default: '' },
   gstNumber: { type: String, default: '' },
+  logo: { type: String, default: '' },
+  state: { type: String, default: '' },
   taxRate: { type: Number, default: 18 },
   currency: { type: String, default: 'INR' },
   subscription: {
