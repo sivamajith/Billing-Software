@@ -55,46 +55,18 @@ const DotGrid = ({ sx }) => (
 const BillingProLogo = () => (
   <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, sm: 1.75 } }}>
     <Box
+      component="img"
+      src="/images/billingpro-logo.jpg"
+      alt="BillingPro Logo"
       sx={{
-        width: { xs: 44, sm: 52, md: 56 },
-        height: { xs: 44, sm: 52, md: 56 },
+        width: { xs: 48, sm: 56, md: 60 },
+        height: { xs: 48, sm: 56, md: 60 },
+        borderRadius: '14px',
+        objectFit: 'cover',
+        boxShadow: '0 4px 14px rgba(10, 27, 62, 0.14)',
         flexShrink: 0,
       }}
-    >
-      <svg width="100%" height="100%" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bpDocGrad" x1="6" y1="4" x2="46" y2="56" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#00C6FF" />
-          <stop offset="100%" stopColor="#0052D4" />
-        </linearGradient>
-        <linearGradient id="bpCalcGrad" x1="30" y1="26" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0D2B6B" />
-          <stop offset="100%" stopColor="#061438" />
-        </linearGradient>
-      </defs>
-      {/* Document */}
-      <path
-        d="M12 8C12 5.79086 13.7909 4 16 4H36L48 16V50C48 52.2091 46.2091 54 44 54H16C13.7909 54 12 52.2091 12 50V8Z"
-        fill="url(#bpDocGrad)"
-      />
-      <path d="M36 4L48 16H38C36.8954 16 36 15.1046 36 14V4Z" fill="#7DE2FF" />
-      <rect x="19" y="18" width="16" height="3.5" rx="1.75" fill="white" fillOpacity="0.95" />
-      <rect x="19" y="26" width="21" height="3" rx="1.5" fill="white" fillOpacity="0.85" />
-      <rect x="19" y="33" width="14" height="3" rx="1.5" fill="white" fillOpacity="0.85" />
-      <rect x="19" y="40" width="11" height="3" rx="1.5" fill="white" fillOpacity="0.7" />
-      {/* Mini Calculator */}
-      <rect x="33" y="28" width="24" height="30" rx="5" fill="url(#bpCalcGrad)" stroke="#E6F2FF" strokeWidth="2" />
-      <rect x="37" y="32" width="16" height="6" rx="1.5" fill="#4FD1FF" />
-      <circle cx="39.5" cy="43" r="1.8" fill="white" />
-      <circle cx="45" cy="43" r="1.8" fill="white" />
-      <circle cx="50.5" cy="43" r="1.8" fill="white" />
-      <circle cx="39.5" cy="48.5" r="1.8" fill="white" />
-      <circle cx="45" cy="48.5" r="1.8" fill="white" />
-      <circle cx="50.5" cy="48.5" r="1.8" fill="white" />
-      <circle cx="39.5" cy="54" r="1.8" fill="white" />
-      <rect x="43.5" y="52.3" width="8.5" height="3.4" rx="1.7" fill="#38BDF8" />
-    </svg>
-    </Box>
+    />
     <Box sx={{ textAlign: 'left' }}>
       <Typography
         sx={{
@@ -288,7 +260,16 @@ const Login = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 42%, #DCEBFF 78%, #B9D8FF 100%)',
+        backgroundImage: {
+          xs: `linear-gradient(135deg, rgba(241, 246, 255, 0.84) 0%, rgba(255, 255, 255, 0.82) 100%), url(${process.env.PUBLIC_URL}/images/billing-retail-bg.jpg)`,
+          sm: `linear-gradient(135deg, rgba(241, 246, 255, 0.78) 0%, rgba(255, 255, 255, 0.74) 50%, rgba(224, 237, 255, 0.80) 100%), url(${process.env.PUBLIC_URL}/images/billing-retail-bg.jpg)`,
+          md: `linear-gradient(135deg, rgba(241, 246, 255, 0.74) 0%, rgba(255, 255, 255, 0.68) 45%, rgba(220, 235, 255, 0.76) 100%), url(${process.env.PUBLIC_URL}/images/billing-retail-bg.jpg)`,
+          lg: `linear-gradient(135deg, rgba(241, 246, 255, 0.70) 0%, rgba(255, 255, 255, 0.64) 45%, rgba(220, 235, 255, 0.72) 100%), url(${process.env.PUBLIC_URL}/images/billing-retail-bg.jpg)`,
+        },
+        backgroundSize: { xs: 'cover', sm: 'cover', md: 'cover', lg: 'cover' },
+        backgroundPosition: { xs: '72% center', sm: '65% center', md: 'center center', lg: 'center center' },
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: { xs: 'scroll', sm: 'scroll', md: 'fixed', lg: 'fixed' },
         px: { xs: 2, sm: 3.5, md: 4.5, lg: 8 },
         py: { xs: 3.5, sm: 4.5, md: 4, lg: 5 },
         zIndex: 2,
@@ -776,9 +757,9 @@ const Login = () => {
               <Box
                 sx={{
                   mt: 0.5,
-                  mb: 2.25,
-                  p: { xs: 1.5, sm: 1.75 },
-                  borderRadius: '16px',
+                  mb: { xs: 2, sm: 2.25, md: 2.25, lg: 2.5 },
+                  p: { xs: 1.35, sm: 1.65, md: 1.75, lg: 1.85 },
+                  borderRadius: { xs: '14px', sm: '16px', md: '16px', lg: '18px' },
                   background: 'linear-gradient(135deg, rgba(239, 246, 255, 0.95) 0%, rgba(219, 234, 254, 0.78) 100%)',
                   border: '1px solid rgba(59, 130, 246, 0.26)',
                   boxShadow: '0 4px 14px rgba(20, 114, 255, 0.08)',
@@ -790,13 +771,13 @@ const Login = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     flexWrap: 'wrap',
-                    gap: 1,
-                    mb: 1,
+                    gap: { xs: 0.75, sm: 1, md: 1, lg: 1.25 },
+                    mb: { xs: 1, sm: 1.1, md: 1, lg: 1.15 },
                   }}
                 >
                   <Typography
                     sx={{
-                      fontSize: '0.76rem',
+                      fontSize: { xs: '0.72rem', sm: '0.76rem', md: '0.76rem', lg: '0.78rem' },
                       fontWeight: 700,
                       textTransform: 'uppercase',
                       letterSpacing: '0.04em',
@@ -811,11 +792,11 @@ const Login = () => {
                     onClick={() => setForm({ email: 'Demo@gmail.com', password: 'Demo123' })}
                     sx={{
                       minWidth: 0,
-                      px: 1.5,
-                      py: 0.25,
+                      px: { xs: 1.35, sm: 1.5, md: 1.5, lg: 1.75 },
+                      py: { xs: 0.25, sm: 0.3, md: 0.3, lg: 0.35 },
                       borderRadius: '9999px',
                       textTransform: 'none',
-                      fontSize: '0.74rem',
+                      fontSize: { xs: '0.72rem', sm: '0.74rem', md: '0.74rem', lg: '0.76rem' },
                       fontWeight: 700,
                       color: '#FFFFFF',
                       background: 'linear-gradient(90deg, #1472FF 0%, #00A8FF 100%)',
@@ -831,48 +812,86 @@ const Login = () => {
 
                 <Box
                   sx={{
-                    display: 'flex',
-                    flexDirection: { xs: 'column', sm: 'row' },
-                    alignItems: { xs: 'flex-start', sm: 'center' },
-                    justifyContent: 'space-between',
-                    gap: { xs: 0.75, sm: 1.5 },
+                    display: 'grid',
+                    gridTemplateColumns: {
+                      xs: '1fr',
+                      sm: 'minmax(0, 1.35fr) minmax(0, 1fr)',
+                      md: '1fr',
+                      lg: 'minmax(0, 1.35fr) minmax(0, 1fr)',
+                    },
+                    alignItems: 'center',
+                    gap: { xs: 0.75, sm: 1.25, md: 0.85, lg: 1.25 },
                   }}
                 >
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, flexWrap: 'wrap' }}>
-                    <Typography sx={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569' }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: { xs: 'space-between', sm: 'flex-start', md: 'space-between', lg: 'flex-start' },
+                      gap: { xs: 0.75, sm: 0.6, md: 0.75, lg: 0.6 },
+                      minWidth: 0,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontSize: { xs: '0.75rem', sm: '0.78rem', md: '0.78rem', lg: '0.8rem' },
+                        fontWeight: 600,
+                        color: '#475569',
+                        flexShrink: 0,
+                      }}
+                    >
                       Email:
                     </Typography>
                     <Typography
                       sx={{
-                        fontSize: { xs: '0.8rem', sm: '0.82rem' },
+                        fontSize: { xs: '0.78rem', sm: '0.8rem', md: '0.8rem', lg: '0.82rem' },
                         fontWeight: 700,
                         color: '#0A1938',
-                        backgroundColor: 'rgba(255, 255, 255, 0.85)',
-                        px: 1,
-                        py: 0.25,
+                        backgroundColor: 'rgba(255, 255, 255, 0.88)',
+                        px: { xs: 0.9, sm: 1, md: 1, lg: 1.1 },
+                        py: { xs: 0.25, sm: 0.25, md: 0.25, lg: 0.3 },
                         borderRadius: '8px',
                         border: '1px solid rgba(148, 163, 184, 0.28)',
-                        wordBreak: 'break-all',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                        maxWidth: '100%',
                       }}
                     >
                       Demo@gmail.com
                     </Typography>
                   </Box>
 
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, flexWrap: 'wrap' }}>
-                    <Typography sx={{ fontSize: '0.78rem', fontWeight: 600, color: '#475569' }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: { xs: 'space-between', sm: 'flex-end', md: 'space-between', lg: 'flex-end' },
+                      gap: { xs: 0.75, sm: 0.6, md: 0.75, lg: 0.6 },
+                      minWidth: 0,
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontSize: { xs: '0.75rem', sm: '0.78rem', md: '0.78rem', lg: '0.8rem' },
+                        fontWeight: 600,
+                        color: '#475569',
+                        flexShrink: 0,
+                      }}
+                    >
                       Password:
                     </Typography>
                     <Typography
                       sx={{
-                        fontSize: { xs: '0.8rem', sm: '0.82rem' },
+                        fontSize: { xs: '0.78rem', sm: '0.8rem', md: '0.8rem', lg: '0.82rem' },
                         fontWeight: 700,
                         color: '#0A1938',
-                        backgroundColor: 'rgba(255, 255, 255, 0.85)',
-                        px: 1,
-                        py: 0.25,
+                        backgroundColor: 'rgba(255, 255, 255, 0.88)',
+                        px: { xs: 0.9, sm: 1, md: 1, lg: 1.1 },
+                        py: { xs: 0.25, sm: 0.25, md: 0.25, lg: 0.3 },
                         borderRadius: '8px',
                         border: '1px solid rgba(148, 163, 184, 0.28)',
+                        whiteSpace: 'nowrap',
                       }}
                     >
                       Demo123

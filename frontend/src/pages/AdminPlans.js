@@ -64,8 +64,8 @@ const AdminPlans = ({ toggleTheme, darkMode }) => {
 
   return (
     <Layout title="Manage Plans" toggleTheme={toggleTheme} darkMode={darkMode}>
-      <Box display="flex" justifyContent="space-between" mb={2}>
-        <h2>Plans</h2>
+      <Box display="flex" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1.5} mb={2}>
+        <Typography variant="h6" fontWeight={700}>Plans</Typography>
         <Box>
           <Button variant="contained" onClick={() => setOpen(true)}>Create Plan</Button>
         </Box>

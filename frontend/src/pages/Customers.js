@@ -79,7 +79,18 @@ const Customers = ({ toggleTheme, darkMode }) => {
 
   return (
     <Layout title="Customers" toggleTheme={toggleTheme} darkMode={darkMode}>
-      <Box display="flex" justifyContent="flex-end" gap={1} mb={2}>
+      <Box
+        display="flex"
+        flexWrap="wrap"
+        justifyContent={{ xs: 'stretch', sm: 'flex-end' }}
+        gap={1}
+        mb={2}
+        sx={{
+          '& > button': {
+            flex: { xs: '1 1 calc(50% - 4px)', sm: '0 0 auto' },
+          },
+        }}
+      >
         <Button variant="outlined" startIcon={<Download />} onClick={handleExport}>Export CSV</Button>
         <Button variant="outlined" startIcon={<UploadFile />} onClick={handleImportFile}>Import CSV</Button>
         <input ref={fileRef} type="file" accept=".csv" style={{ display: 'none' }} onChange={handleImport} />

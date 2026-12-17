@@ -20,6 +20,8 @@ import {
   TextField,
   Typography,
   Alert,
+  useMediaQuery,
+  useTheme,
 } from '@mui/material';
 import {
   Add,
@@ -64,6 +66,8 @@ const BillBuilderDialog = ({
   customers = [],
   suppliers = [],
 }) => {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [tab, setTab] = useState(0); // 0 = Editor, 1 = Live Preview
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -385,7 +389,7 @@ const BillBuilderDialog = ({
   const partyList = partyType === 'supplier' ? suppliers : customers;
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="lg" fullWidth>
+    <Dialog open={open} onClose={onClose} maxWidth="lg" fullWidth fullScreen={isMobile}>
       <DialogTitle sx={{ pb: 1 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
           <Box>
@@ -396,7 +400,14 @@ const BillBuilderDialog = ({
               {typeMeta.description}
             </Typography>
           </Box>
-          <Tabs value={tab} onChange={(_, v) => setTab(v)} size="small">
+          <Tabs
+            value={tab}
+            onChange={(_, v) => setTab(v)}
+            variant="scrollable"
+            scrollButtons="auto"
+            allowScrollButtonsMobile
+            size="small"
+          >
             <Tab icon={<EditNote fontSize="small" />} iconPosition="start" label="Editor" />
             <Tab icon={<Preview fontSize="small" />} iconPosition="start" label="Live Preview" />
           </Tabs>

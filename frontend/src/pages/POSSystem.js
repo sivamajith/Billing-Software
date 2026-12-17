@@ -272,7 +272,25 @@ const POSSystem = ({ toggleTheme, darkMode }) => {
               </Box>
 
               <Button fullWidth variant="contained" size="large" startIcon={<Payment />}
-                disabled={!cart.length} onClick={() => setCheckoutOpen(true)} sx={{ mt: 2, color: '#ffffff' }}>
+                disabled={!cart.length} onClick={() => setCheckoutOpen(true)}
+                sx={{
+                  mt: 2,
+                  color: '#0a2e4d',
+                  background: 'linear-gradient(135deg, #d8f2ff 0%, #a6dcff 100%)',
+                  border: '1px solid #7cc7fa',
+                  boxShadow: '0 6px 18px rgba(124, 199, 250, 0.35)',
+                  '&:hover': {
+                    background: 'linear-gradient(135deg, #c4eaff 0%, #8fd2ff 100%)',
+                    boxShadow: '0 8px 22px rgba(124, 199, 250, 0.45)',
+                  },
+                  '&.Mui-disabled': {
+                    color: '#3b6587',
+                    background: 'linear-gradient(135deg, #e6f6ff 0%, #cceaff 100%)',
+                    border: '1px solid #b5e0fc',
+                    boxShadow: 'none',
+                    opacity: 0.9,
+                  },
+                }}>
                 Checkout
               </Button>
             </CardContent>

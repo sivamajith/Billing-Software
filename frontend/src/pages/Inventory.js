@@ -81,7 +81,14 @@ const Inventory = ({ toggleTheme, darkMode }) => {
           InputProps={{ startAdornment: <InputAdornment position="start"><Search /></InputAdornment> }}
         />
       </Box>
-      <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 2 }}>
+      <Tabs
+        value={tab}
+        onChange={(_, v) => setTab(v)}
+        variant="scrollable"
+        scrollButtons="auto"
+        allowScrollButtonsMobile
+        sx={{ mb: 2 }}
+      >
         <Tab label={`All Stock (${filteredInventory.length})`} />
         <Tab label={`Low Stock (${filteredLowStock.length})`} />
         <Tab label="Stock Logs" />

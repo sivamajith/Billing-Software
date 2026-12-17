@@ -76,13 +76,15 @@ const WebsiteOwnerDashboard = ({ toggleTheme, darkMode }) => {
         </Grid>
       </Grid>
 
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+      <Box display="flex" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1.5} mb={2}>
         <Typography variant="h6">All Shops</Typography>
-        <Button variant="contained" startIcon={<Add />}
-          onClick={() => navigate(`/${ADMIN_PATH}/shops`)}>
-          Manage Shops
-        </Button>
-        <Button variant="outlined" sx={{ ml: 2 }} onClick={() => navigate(`/${ADMIN_PATH}/plans`)}>Manage Plans</Button>
+        <Box display="flex" flexWrap="wrap" gap={1}>
+          <Button variant="contained" startIcon={<Add />}
+            onClick={() => navigate(`/${ADMIN_PATH}/shops`)}>
+            Manage Shops
+          </Button>
+          <Button variant="outlined" onClick={() => navigate(`/${ADMIN_PATH}/plans`)}>Manage Plans</Button>
+        </Box>
       </Box>
 
       <TableContainer component={Paper}>

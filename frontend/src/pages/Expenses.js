@@ -34,7 +34,7 @@ const Expenses = ({ toggleTheme, darkMode }) => {
 
   return (
     <Layout title="Expenses" toggleTheme={toggleTheme} darkMode={darkMode}>
-      <Box display="flex" justifyContent="space-between" mb={2}>
+      <Box display="flex" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1.5} mb={2}>
         <Typography variant="h6">Total: {formatCurrency(total)}</Typography>
         <Button variant="contained" startIcon={<Add />} onClick={() => setOpen(true)}>Add Expense</Button>
       </Box>

@@ -106,7 +106,7 @@ const AdminUsers = ({ toggleTheme, darkMode }) => {
 
   return (
     <Layout title="Manage Users" toggleTheme={toggleTheme} darkMode={darkMode}>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+      <Box display="flex" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1.5} mb={2}>
         <Box>
           <strong>Total users:</strong> {users.length}
         </Box>

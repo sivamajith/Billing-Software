@@ -90,6 +90,15 @@ export const createLiquidGlassTheme = (darkMode) => {
       borderRadius: 14,
     },
     components: {
+      MuiCssBaseline: {
+        styleOverrides: {
+          'html, body, #root': {
+            overflowX: 'hidden',
+            maxWidth: '100%',
+            WebkitTapHighlightColor: 'transparent',
+          },
+        },
+      },
       MuiAppBar: {
         styleOverrides: {
           root: {
@@ -119,6 +128,11 @@ export const createLiquidGlassTheme = (darkMode) => {
             borderRadius: 12,
             padding: '10px 26px',
             transition: 'all 0.25s ease',
+            '@media (max-width:599.95px)': {
+              padding: '8px 14px',
+              fontSize: '0.84rem',
+              minHeight: 38,
+            },
           },
           containedPrimary: {
             background: 'linear-gradient(135deg, #1b365d 0%, #3b67a7 100%)',
@@ -169,6 +183,89 @@ export const createLiquidGlassTheme = (darkMode) => {
           paper: {
             background: darkMode ? '#081125' : '#f8fbff',
             borderRight: darkMode ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(30,58,110,0.1)',
+          },
+        },
+      },
+      MuiTableContainer: {
+        styleOverrides: {
+          root: {
+            width: '100%',
+            maxWidth: '100%',
+            overflowX: 'auto',
+            WebkitOverflowScrolling: 'touch',
+          },
+        },
+      },
+      MuiTableCell: {
+        styleOverrides: {
+          root: {
+            '@media (max-width:599.95px)': {
+              padding: '8px 10px',
+              fontSize: '0.8rem',
+              whiteSpace: 'nowrap',
+            },
+          },
+          head: {
+            fontWeight: 700,
+            '@media (max-width:599.95px)': {
+              padding: '10px 10px',
+              fontSize: '0.76rem',
+            },
+          },
+        },
+      },
+      MuiDialog: {
+        styleOverrides: {
+          paper: {
+            '@media (max-width:599.95px)': {
+              margin: 10,
+              width: 'calc(100% - 20px)',
+              maxWidth: 'calc(100% - 20px)',
+              maxHeight: 'calc(100% - 20px)',
+              borderRadius: 16,
+            },
+          },
+        },
+      },
+      MuiDialogTitle: {
+        styleOverrides: {
+          root: {
+            '@media (max-width:599.95px)': {
+              padding: '14px 16px',
+              fontSize: '1.05rem',
+            },
+          },
+        },
+      },
+      MuiDialogContent: {
+        styleOverrides: {
+          root: {
+            '@media (max-width:599.95px)': {
+              padding: '12px 16px',
+            },
+          },
+        },
+      },
+      MuiDialogActions: {
+        styleOverrides: {
+          root: {
+            '@media (max-width:599.95px)': {
+              padding: '12px 16px',
+              flexWrap: 'wrap',
+              gap: 8,
+            },
+          },
+        },
+      },
+      MuiCardContent: {
+        styleOverrides: {
+          root: {
+            '@media (max-width:599.95px)': {
+              padding: 14,
+              '&:last-child': {
+                paddingBottom: 14,
+              },
+            },
           },
         },
       },
